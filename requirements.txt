@@ -1,0 +1,28 @@
+langchain
+langgraph
+langchain-community
+langchain-ollama
+
+
+
+## STT model 
+openai-whisper
+whispercpp
+# --- Microphone input ---
+pyaudio      # mic input and speaker output, used by listener.py and speaker.py
+ 
+# --- Speech to text ---
+pywhispercpp              # Python wrapper around whisper.cpp for transcriber.py
+faster-whisper             # this will help use use GPU to run the model
+
+# --- Wake word detection ---
+vosk                   # offline wake word + speech recognition for wake_word.py
+ 
+# --- Text to speech ---
+piper-tts                  # local TTS engine for speaker.py (natural voice, offline)
+
+# --- Audio processing ---
+numpy                     # audio buffer manipulation, required by pyaudio and whisper
+sounddevice               # alternative audio I/O, used as fallback in voice_loop.py
+soundfile                 # read/write audio files (wav format for whisper input)
+

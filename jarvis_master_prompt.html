@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project Jarvis — Master Prompt</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f0;
+      color: #1a1a1a;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .header {
+      background: #fff;
+      border: 1px solid #e0ddd6;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header-title { font-size: 16px; font-weight: 600; color: #1a1a1a; }
+    .header-sub { font-size: 12px; color: #888; margin-top: 4px; }
+    .copy-btn {
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover { background: #333; }
+    .copy-btn.copied { background: #2d7a3a; }
+    .prompt-box {
+      background: #fff;
+      border: 1px solid #e0ddd6;
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.9;
+      color: #1a1a1a;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .section-heading { color: #185FA5; font-weight: 700; }
+    .tip {
+      background: #f0f7ff;
+      border: 1px solid #b5d4f4;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: #0c447c;
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="header-title">Project Jarvis — Master Prompt</div>
+        <div class="header-sub">Paste this at the start of any new chat to get full context instantly</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this)">Copy prompt</button>
+    </div>
+
+    <div class="prompt-box" id="prompt-content"># PROJECT JARVIS — FULL CONTEXT PROMPT
+
+## What I am building
+I am building a fully local, 100% open source personal AI assistant called "Jarvis". It is inspired by Iron Man's Jarvis — I want to talk to it via voice or text, and it should respond intelligently, remember me over time, search the web, answer from my documents, and eventually manage my calendar, todos, and other tasks.
+
+This is a production-grade project — not a demo or toy. I want it built with proper engineering practices: structured logging, observability/tracing, async task queues, error handling, and Docker for deployment. Everything runs locally on my machine. No paid APIs. No cloud services.
+
+---
+
+## My hardware
+- Laptop: Intel i5 13th Gen H series
+- RAM: 16GB
+- GPU: NVIDIA RTX 3050 (4GB VRAM) — used for Whisper/TTS only
+- LLM runs on CPU via Ollama (quantized Q4 models)
+- Recommended LLM: Mistral 7B Q4 or Llama 3.1 8B Q4
+
+---
+
+## Full open source tech stack
+
+| Layer             | Tool                                      |
+|-------------------|-------------------------------------------|
+| LLM               | Ollama + Mistral 7B Q4 / Llama 3.1 8B Q4 |
+| Agent framework   | LangGraph (open source)                   |
+| RAG / Vector DB   | ChromaDB (local, persistent)              |
+| Embeddings        | nomic-embed-text via Ollama               |
+| Memory            | Mem0 self-hosted + ChromaDB               |
+| Web search        | SearXNG (self-hosted Docker)              |
+| Speech to text    | Whisper.cpp (local, offline)              |
+| Text to speech    | Piper TTS (local, offline)                |
+| Wake word         | Vosk (local)                              |
+| Backend           | FastAPI + Python                          |
+| Database          | PostgreSQL                                |
+| Async queue       | Celery + Redis                            |
+| Observability     | Langfuse (self-hosted Docker)             |
+| Logging           | Loguru (structured JSON logs)             |
+| Infra             | Docker + Docker Compose                   |
+| CI/CD             | GitHub Actions                            |
+
+---
+
+## Project phases — build in this order
+
+### Phase 1 — Jarvis can talk (text only)
+Core chat loop working. No voice yet.
+- Ollama running locally with Mistral 7B Q4
+- FastAPI backend with /chat endpoint
+- Conversation history (short-term memory in session)
+- System prompt giving Jarvis its personality
+- Terminal UI using Rich library
+- Proper project folder structure set up from day one
+- Basic structured logging with Loguru
+- .env file for all config (model name, ports, etc.)
+Goal: type a message, Jarvis replies. That's it.
+
+Steps inside Phase 1:
+  Step 1 — Project skeleton (.env, .gitignore, requirements.txt, folder structure)
+  Step 2 — Install and test Ollama + Mistral 7B Q4
+  Step 3 — Build core layer (config.py, logger.py, models.py, exceptions.py, prompt_templates.py)
+  Step 4 — Build LLM layer (ollama_client.py, chat_engine.py, chat_agent.py)
+  Step 5 — Build FastAPI backend (app.py, routes/chat.py, middleware)
+  Step 6 — Build terminal UI with Rich (cli.py)
+  Step 7 — Write tests + Makefile
+
+### Phase 2 — Jarvis can hear and speak (voice loop)
+Full offline voice pipeline added on top of Phase 1.
+- Whisper.cpp for microphone to text transcription
+- Vosk for wake word detection ("Hey Jarvis")
+- Piper TTS for text to natural voice response
+- PyAudio for mic input and speaker output
+- Voice and text modes both work side by side
+Goal: speak to Jarvis, it speaks back. Fully offline.
+
+### Phase 3 — Jarvis can remember and search
+Multi-agent architecture with LangGraph. Jarvis gets a brain.
+- LangGraph orchestrator agent — routes intent to right agent
+- RAG agent — ChromaDB + nomic-embed-text, answers from my local docs/notes
+- Memory agent — Mem0 self-hosted, stores facts about me across sessions
+- Web search agent — SearXNG self-hosted, private internet search
+- Orchestrator decides automatically: answer from memory? search docs? search web?
+Goal: Jarvis knows me, remembers past conversations, searches the web and my files.
+
+### Phase 4 — Production hardening
+Make it production-grade. This is what separates real engineers.
+- Langfuse self-hosted (Docker) — full tracing dashboard
+- Celery + Redis — async background tasks
+- Structured JSON logging everywhere with Loguru
+- Graceful error handling — Jarvis never crashes
+- Docker Compose — one command starts everything
+- GitHub Actions CI — runs tests on every push
+- Rate limiting and guardrails — no runaway agent loops
+Goal: robust, observable, debuggable system running in Docker.
+
+### Phase 5+ — Skills (added one by one, ongoing)
+Each skill is a self-contained agent module. Drop in a file, register it, done.
+Skills to add in order:
+1. Google Calendar — read events, create events, check availability
+2. Todos — create, complete, list, prioritize tasks
+3. Weather — via Open-Meteo (free, no API key needed)
+4. Email — read and draft via local IMAP
+5. Notes — create and search local markdown notes
+6. Reminders and timers
+7. Local file search and summarization
+8. Code runner — execute Python snippets
+9. Music / media player control
+10. Phone notifications via ntfy.sh (self-hosted)
+
+---
+
+## Architecture rules I want followed
+- Every agent is a separate module with its own tools and prompts
+- Orchestrator (LangGraph) always decides routing — never hardcode intent
+- All secrets and config in .env — never hardcoded
+- All errors caught and logged — no silent failures
+- Every new skill/agent follows the same interface pattern
+- Docker Compose manages all services: Ollama, Chroma, Redis, SearXNG, Langfuse, Postgres
+- Tests for every new module before moving to next phase
+
+---
+
+## Folder structure
+jarvis/
+├── main.py                          # entrypoint
+├── cli.py                           # terminal chat UI
+├── .env                             # all config
+├── .env.example
+├── requirements.txt
+├── README.md
+├── .gitignore
+├── Makefile
+│
+├── core/
+│   ├── config.py                    # loads .env, typed settings
+│   ├── logger.py                    # Loguru structured logging
+│   ├── base_agent.py                # abstract agent class
+│   ├── orchestrator.py              # LangGraph routing graph
+│   ├── prompt_templates.py          # all system prompts
+│   ├── exceptions.py                # custom exceptions
+│   └── models.py                    # Pydantic models
+│
+├── api/
+│   ├── app.py                       # FastAPI app, middleware
+│   ├── routes/
+│   │   ├── chat.py                  # POST /chat, GET /history
+│   │   ├── memory.py                # GET /memories
+│   │   ├── ingest.py                # POST /ingest
+│   │   └── skills.py                # GET /skills
+│   └── middleware/
+│       ├── logging_middleware.py
+│       └── error_handler.py
+│
+├── llm/
+│   ├── ollama_client.py             # Ollama API wrapper
+│   ├── chat_engine.py               # conversation history + LLM calls
+│   └── token_tracker.py             # usage logging
+│
+├── agents/
+│   ├── chat_agent.py                # general conversation fallback
+│   ├── rag_agent.py                 # ChromaDB search
+│   ├── memory_agent.py              # Mem0 long-term memory
+│   └── web_agent.py                 # SearXNG web search
+│
+├── skills/
+│   ├── skill_registry.py
+│   ├── base_skill.py
+│   ├── calendar_skill.py
+│   ├── todo_skill.py
+│   ├── weather_skill.py
+│   ├── notes_skill.py
+│   ├── reminder_skill.py
+│   └── file_skill.py
+│
+├── voice/
+│   ├── listener.py                  # PyAudio mic input
+│   ├── transcriber.py               # Whisper.cpp wrapper
+│   ├── speaker.py                   # Piper TTS wrapper
+│   ├── wake_word.py                 # Vosk wake word
+│   └── voice_loop.py                # full voice pipeline
+│
+├── memory/
+│   ├── chroma_client.py
+│   ├── embedder.py
+│   ├── ingestion.py
+│   ├── retriever.py
+│   └── mem0_client.py
+│
+├── tasks/
+│   ├── celery_app.py
+│   ├── ingest_task.py
+│   ├── reminder_task.py
+│   └── web_scrape_task.py
+│
+├── infra/
+│   ├── docker-compose.yml
+│   ├── Dockerfile
+│   ├── langfuse/
+│   │   └── langfuse.env
+│   └── searxng/
+│       └── settings.yml
+│
+├── tests/
+│   ├── conftest.py
+│   ├── test_chat_engine.py
+│   ├── test_ollama_client.py
+│   ├── test_rag_agent.py
+│   ├── test_memory_agent.py
+│   ├── test_voice_pipeline.py
+│   └── test_skills.py
+│
+├── data/                            # never committed to git
+│   ├── docs/
+│   ├── chroma_db/
+│   ├── piper_models/
+│   └── whisper_models/
+│
+└── logs/                            # never committed to git
+    ├── jarvis.log
+    └── errors.log
+
+---
+
+## What I need from you
+When I ask for help on this project:
+1. Always follow the phase order — don't skip ahead
+2. Write production-grade code — proper error handling, logging, type hints
+3. Each response should give working, runnable code — not pseudocode
+4. Tell me exactly what commands to run to test each step
+5. If I ask to "start a phase" or "build a step", give me the full implementation
+6. Remind me of the folder structure when creating new files
+7. Use the open source stack defined above — never suggest paid APIs
+
+Current status: [UPDATE THIS — e.g. "Starting Phase 1 Step 1" or "Phase 2 complete, starting Phase 3"]</div>
+
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <span>Update the <strong>"Current status"</strong> line at the bottom every time you start a new phase or step — so any AI instantly knows where you are without re-explaining.</span>
+    </div>
+  </div>
+
+  <script>
+    function copyPrompt(btn) {
+      const text = document.getElementById('prompt-content').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy prompt';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

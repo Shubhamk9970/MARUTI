@@ -1,0 +1,295 @@
+
+<style>
+  .wrap { padding: 0.5rem 0; font-family: var(--font-mono); font-size: 13px; }
+  .copy-bar { display: flex; align-items: center; justify-content: space-between; background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 10px 16px; margin-bottom: 12px; }
+  .copy-bar-title { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .copy-btn { background: transparent; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 6px 14px; font-size: 12px; font-family: var(--font-sans); color: var(--color-text-primary); cursor: pointer; }
+  .copy-btn:hover { background: var(--color-background-primary); }
+  .tree { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; line-height: 2; }
+  .folder { color: var(--color-text-info); font-weight: 500; cursor: pointer; }
+  .file { color: var(--color-text-primary); }
+  .comment { color: var(--color-text-tertiary); font-family: var(--font-sans); font-size: 11px; margin-left: 8px; }
+  .phase-tag { display: inline-block; font-family: var(--font-sans); font-size: 10px; font-weight: 500; padding: 1px 7px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
+  .p1 { background: #E6F1FB; color: #0C447C; }
+  .p2 { background: #EAF3DE; color: #27500A; }
+  .p3 { background: #FAEEDA; color: #633806; }
+  .p4 { background: #EEEDFE; color: #3C3489; }
+  .p5 { background: #FAECE7; color: #712B13; }
+  .indent1 { padding-left: 20px; }
+  .indent2 { padding-left: 40px; }
+  .indent3 { padding-left: 60px; }
+  .indent4 { padding-left: 80px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-family: var(--font-sans); font-size: 11px; color: var(--color-text-secondary); }
+</style>
+
+<div class="wrap">
+
+  <div class="copy-bar">
+    <span class="copy-bar-title">jarvis/ — full project structure</span>
+    <button class="copy-btn" onclick="copyTree()">Copy structure</button>
+  </div>
+
+  <div class="tree" id="tree-content">
+
+    <div><span class="folder">jarvis/</span></div>
+
+    <div class="indent1"><span class="file">main.py</span><span class="comment">— entrypoint, starts FastAPI + voice loop</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent1"><span class="file">.env</span><span class="comment">— all config: model name, ports, API keys</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent1"><span class="file">.env.example</span><span class="comment">— template committed to git</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent1"><span class="file">requirements.txt</span><span class="comment">— all Python dependencies</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent1"><span class="file">README.md</span><span class="comment">— setup instructions, architecture overview</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent1"><span class="file">.gitignore</span><span class="comment">— ignore .env, logs, __pycache__, chroma data</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent1"><span class="file">Makefile</span><span class="comment">— shortcuts: make run, make test, make docker-up</span><span class="phase-tag p1">P1</span></div>
+
+    <div style="height:12px"></div>
+
+    <div class="indent1"><span class="folder">core/</span><span class="comment">— shared brain of the entire system</span></div>
+    <div class="indent2"><span class="file">__init__.py</span></div>
+    <div class="indent2"><span class="file">config.py</span><span class="comment">— loads .env, exposes typed settings object</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent2"><span class="file">logger.py</span><span class="comment">— Loguru setup, structured JSON logging</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent2"><span class="file">base_agent.py</span><span class="comment">— abstract class all agents inherit from</span><span class="phase-tag p3">P3</span></div>
+    <div class="indent2"><span class="file">orchestrator.py</span><span class="comment">— LangGraph graph, routes intent to agents</span><span class="phase-tag p3">P3</span></div>
+    <div class="indent2"><span class="file">prompt_templates.py</span><span class="comment">— all system prompts and templates in one place</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent2"><span class="file">exceptions.py</span><span class="comment">— custom exception classes</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent2"><span class="file">models.py</span><span class="comment">— Pydantic models: Message, AgentResponse, etc.</span><span class="phase-tag p1">P1</span></div>
+
+    <div style="height:12px"></div>
+
+    <div class="indent1"><span class="folder">api/</span><span class="comment">— FastAPI layer</span></div>
+    <div class="indent2"><span class="file">__init__.py</span></div>
+    <div class="indent2"><span class="file">app.py</span><span class="comment">— FastAPI app creation, middleware, CORS</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent2"><span class="file">routes/</span></div>
+    <div class="indent3"><span class="file">chat.py</span><span class="comment">— POST /chat, GET /history</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent3"><span class="file">memory.py</span><span class="comment">— GET /memories, DELETE /memories</span><span class="phase-tag p3">P3</span></div>
+    <div class="indent3"><span class="file">ingest.py</span><span class="comment">— POST /ingest (upload docs to RAG)</span><span class="phase-tag p3">P3</span></div>
+    <div class="indent3"><span class="file">skills.py</span><span class="comment">— GET /skills (list active skills)</span><span class="phase-tag p5">P5</span></div>
+    <div class="indent2"><span class="file">middleware/</span></div>
+    <div class="indent3"><span class="file">logging_middleware.py</span><span class="comment">— logs every request/response</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent3"><span class="file">error_handler.py</span><span class="comment">— global exception handler, clean error responses</span><span class="phase-tag p1">P1</span></div>
+
+    <div style="height:12px"></div>
+
+    <div class="indent1"><span class="folder">llm/</span><span class="comment">— all LLM interaction lives here</span></div>
+    <div class="indent2"><span class="file">__init__.py</span></div>
+    <div class="indent2"><span class="file">ollama_client.py</span><span class="comment">— wrapper around Ollama API calls</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent2"><span class="file">chat_engine.py</span><span class="comment">— manages conversation history, calls Ollama</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent2"><span class="file">token_tracker.py</span><span class="comment">— counts tokens per session, logs usage</span><span class="phase-tag p4">P4</span></div>
+
+    <div style="height:12px"></div>
+
+    <div class="indent1"><span class="folder">agents/</span><span class="comment">— one file per agent, all inherit base_agent</span></div>
+    <div class="indent2"><span class="file">__init__.py</span></div>
+    <div class="indent2"><span class="file">rag_agent.py</span><span class="comment">— searches ChromaDB, returns grounded answers</span><span class="phase-tag p3">P3</span></div>
+    <div class="indent2"><span class="file">memory_agent.py</span><span class="comment">— reads/writes long-term memory via Mem0</span><span class="phase-tag p3">P3</span></div>
+    <div class="indent2"><span class="file">web_agent.py</span><span class="comment">— queries SearXNG, summarizes results</span><span class="phase-tag p3">P3</span></div>
+    <div class="indent2"><span class="file">chat_agent.py</span><span class="comment">— fallback agent for general conversation</span><span class="phase-tag p1">P1</span></div>
+
+    <div style="height:12px"></div>
+
+    <div class="indent1"><span class="folder">skills/</span><span class="comment">— plug-in modules, added one by one in Phase 5</span></div>
+    <div class="indent2"><span class="file">__init__.py</span></div>
+    <div class="indent2"><span class="file">skill_registry.py</span><span class="comment">— discovers and registers all skill modules</span><span class="phase-tag p5">P5</span></div>
+    <div class="indent2"><span class="file">base_skill.py</span><span class="comment">— abstract class all skills implement</span><span class="phase-tag p5">P5</span></div>
+    <div class="indent2"><span class="file">calendar_skill.py</span><span class="comment">— Google Calendar read/write</span><span class="phase-tag p5">P5</span></div>
+    <div class="indent2"><span class="file">todo_skill.py</span><span class="comment">— create, complete, list tasks</span><span class="phase-tag p5">P5</span></div>
+    <div class="indent2"><span class="file">weather_skill.py</span><span class="comment">— Open-Meteo API (free, no key)</span><span class="phase-tag p5">P5</span></div>
+    <div class="indent2"><span class="file">notes_skill.py</span><span class="comment">— create and search markdown notes</span><span class="phase-tag p5">P5</span></div>
+    <div class="indent2"><span class="file">reminder_skill.py</span><span class="comment">— set timers and alarms</span><span class="phase-tag p5">P5</span></div>
+    <div class="indent2"><span class="file">file_skill.py</span><span class="comment">— search and summarize local files</span><span class="phase-tag p5">P5</span></div>
+
+    <div style="height:12px"></div>
+
+    <div class="indent1"><span class="folder">voice/</span><span class="comment">— entire voice pipeline</span></div>
+    <div class="indent2"><span class="file">__init__.py</span></div>
+    <div class="indent2"><span class="file">listener.py</span><span class="comment">— PyAudio mic input, raw audio capture</span><span class="phase-tag p2">P2</span></div>
+    <div class="indent2"><span class="file">transcriber.py</span><span class="comment">— Whisper.cpp wrapper, audio → text</span><span class="phase-tag p2">P2</span></div>
+    <div class="indent2"><span class="file">speaker.py</span><span class="comment">— Piper TTS wrapper, text → speech playback</span><span class="phase-tag p2">P2</span></div>
+    <div class="indent2"><span class="file">wake_word.py</span><span class="comment">— Vosk wake word detection ("Hey Jarvis")</span><span class="phase-tag p2">P2</span></div>
+    <div class="indent2"><span class="file">voice_loop.py</span><span class="comment">— orchestrates full: listen → transcribe → chat → speak</span><span class="phase-tag p2">P2</span></div>
+
+    <div style="height:12px"></div>
+
+    <div class="indent1"><span class="folder">memory/</span><span class="comment">— long-term memory and RAG storage</span></div>
+    <div class="indent2"><span class="file">__init__.py</span></div>
+    <div class="indent2"><span class="file">chroma_client.py</span><span class="comment">— ChromaDB connection, collection management</span><span class="phase-tag p3">P3</span></div>
+    <div class="indent2"><span class="file">embedder.py</span><span class="comment">— nomic-embed-text via Ollama, chunks → vectors</span><span class="phase-tag p3">P3</span></div>
+    <div class="indent2"><span class="file">ingestion.py</span><span class="comment">— loads PDFs, txt, md files, chunks, embeds</span><span class="phase-tag p3">P3</span></div>
+    <div class="indent2"><span class="file">retriever.py</span><span class="comment">— similarity search, returns top-k chunks</span><span class="phase-tag p3">P3</span></div>
+    <div class="indent2"><span class="file">mem0_client.py</span><span class="comment">— Mem0 self-hosted wrapper for personal memory</span><span class="phase-tag p3">P3</span></div>
+
+    <div style="height:12px"></div>
+
+    <div class="indent1"><span class="folder">tasks/</span><span class="comment">— async background jobs via Celery</span></div>
+    <div class="indent2"><span class="file">__init__.py</span></div>
+    <div class="indent2"><span class="file">celery_app.py</span><span class="comment">— Celery instance, Redis broker config</span><span class="phase-tag p4">P4</span></div>
+    <div class="indent2"><span class="file">ingest_task.py</span><span class="comment">— async doc ingestion job</span><span class="phase-tag p4">P4</span></div>
+    <div class="indent2"><span class="file">reminder_task.py</span><span class="comment">— scheduled reminder delivery</span><span class="phase-tag p4">P4</span></div>
+    <div class="indent2"><span class="file">web_scrape_task.py</span><span class="comment">— background web fetch + summary</span><span class="phase-tag p4">P4</span></div>
+
+    <div style="height:12px"></div>
+
+    <div class="indent1"><span class="folder">infra/</span><span class="comment">— all Docker and deployment config</span></div>
+    <div class="indent2"><span class="file">docker-compose.yml</span><span class="comment">— starts: Ollama, Chroma, Redis, SearXNG, Langfuse, Postgres</span><span class="phase-tag p4">P4</span></div>
+    <div class="indent2"><span class="file">Dockerfile</span><span class="comment">— Jarvis app container</span><span class="phase-tag p4">P4</span></div>
+    <div class="indent2"><span class="file">langfuse/</span></div>
+    <div class="indent3"><span class="file">langfuse.env</span><span class="comment">— Langfuse self-hosted config</span><span class="phase-tag p4">P4</span></div>
+    <div class="indent2"><span class="file">searxng/</span></div>
+    <div class="indent3"><span class="file">settings.yml</span><span class="comment">— SearXNG search engine config</span><span class="phase-tag p3">P3</span></div>
+
+    <div style="height:12px"></div>
+
+    <div class="indent1"><span class="folder">tests/</span><span class="comment">— one test file per module</span></div>
+    <div class="indent2"><span class="file">__init__.py</span></div>
+    <div class="indent2"><span class="file">test_chat_engine.py</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent2"><span class="file">test_ollama_client.py</span><span class="phase-tag p1">P1</span></div>
+    <div class="indent2"><span class="file">test_rag_agent.py</span><span class="phase-tag p3">P3</span></div>
+    <div class="indent2"><span class="file">test_memory_agent.py</span><span class="phase-tag p3">P3</span></div>
+    <div class="indent2"><span class="file">test_voice_pipeline.py</span><span class="phase-tag p2">P2</span></div>
+    <div class="indent2"><span class="file">test_skills.py</span><span class="phase-tag p5">P5</span></div>
+    <div class="indent2"><span class="file">conftest.py</span><span class="comment">— shared fixtures and test config</span><span class="phase-tag p1">P1</span></div>
+
+    <div style="height:12px"></div>
+
+    <div class="indent1"><span class="folder">data/</span><span class="comment">— local data, never committed to git</span></div>
+    <div class="indent2"><span class="file">docs/</span><span class="comment">— your PDFs, notes, files to ingest into RAG</span></div>
+    <div class="indent2"><span class="file">chroma_db/</span><span class="comment">— ChromaDB persistent storage</span></div>
+    <div class="indent2"><span class="file">piper_models/</span><span class="comment">— downloaded Piper TTS voice models</span></div>
+    <div class="indent2"><span class="file">whisper_models/</span><span class="comment">— downloaded Whisper.cpp model files</span></div>
+
+    <div style="height:12px"></div>
+
+    <div class="indent1"><span class="folder">logs/</span><span class="comment">— structured JSON logs, never committed to git</span></div>
+    <div class="indent2"><span class="file">jarvis.log</span><span class="comment">— all app logs</span></div>
+    <div class="indent2"><span class="file">errors.log</span><span class="comment">— errors only, for quick debugging</span></div>
+
+    <div style="height:12px"></div>
+
+    <div class="indent1"><span class="folder">.github/</span></div>
+    <div class="indent2"><span class="folder">workflows/</span></div>
+    <div class="indent3"><span class="file">ci.yml</span><span class="comment">— GitHub Actions: runs tests on every push</span><span class="phase-tag p4">P4</span></div>
+
+  </div>
+
+  <div class="legend" style="margin-top:12px;">
+    <span style="font-family:var(--font-sans); font-size:11px; color:var(--color-text-tertiary); margin-right:4px;">Build in:</span>
+    <span class="legend-item"><span class="phase-tag p1" style="margin:0">P1</span> Phase 1 — text chat</span>
+    <span class="legend-item"><span class="phase-tag p2" style="margin:0">P2</span> Phase 2 — voice</span>
+    <span class="legend-item"><span class="phase-tag p3" style="margin:0">P3</span> Phase 3 — memory & search</span>
+    <span class="legend-item"><span class="phase-tag p4" style="margin:0">P4</span> Phase 4 — production</span>
+    <span class="legend-item"><span class="phase-tag p5" style="margin:0">P5</span> Phase 5 — skills</span>
+  </div>
+
+</div>
+
+<script>
+function copyTree() {
+  const lines = [
+    "jarvis/",
+    "├── main.py                          # entrypoint",
+    "├── .env                             # all config",
+    "├── .env.example",
+    "├── requirements.txt",
+    "├── README.md",
+    "├── .gitignore",
+    "├── Makefile",
+    "│",
+    "├── core/",
+    "│   ├── config.py                    # loads .env, typed settings",
+    "│   ├── logger.py                    # Loguru structured logging",
+    "│   ├── base_agent.py                # abstract agent class",
+    "│   ├── orchestrator.py              # LangGraph routing graph",
+    "│   ├── prompt_templates.py          # all system prompts",
+    "│   ├── exceptions.py                # custom exceptions",
+    "│   └── models.py                    # Pydantic models",
+    "│",
+    "├── api/",
+    "│   ├── app.py                       # FastAPI app, middleware",
+    "│   ├── routes/",
+    "│   │   ├── chat.py                  # POST /chat, GET /history",
+    "│   │   ├── memory.py                # GET /memories",
+    "│   │   ├── ingest.py                # POST /ingest",
+    "│   │   └── skills.py                # GET /skills",
+    "│   └── middleware/",
+    "│       ├── logging_middleware.py",
+    "│       └── error_handler.py",
+    "│",
+    "├── llm/",
+    "│   ├── ollama_client.py             # Ollama API wrapper",
+    "│   ├── chat_engine.py               # conversation history + LLM calls",
+    "│   └── token_tracker.py             # usage logging",
+    "│",
+    "├── agents/",
+    "│   ├── chat_agent.py                # general conversation fallback",
+    "│   ├── rag_agent.py                 # ChromaDB search",
+    "│   ├── memory_agent.py              # Mem0 long-term memory",
+    "│   └── web_agent.py                 # SearXNG web search",
+    "│",
+    "├── skills/",
+    "│   ├── skill_registry.py            # discovers + registers skills",
+    "│   ├── base_skill.py                # abstract skill class",
+    "│   ├── calendar_skill.py",
+    "│   ├── todo_skill.py",
+    "│   ├── weather_skill.py",
+    "│   ├── notes_skill.py",
+    "│   ├── reminder_skill.py",
+    "│   └── file_skill.py",
+    "│",
+    "├── voice/",
+    "│   ├── listener.py                  # PyAudio mic input",
+    "│   ├── transcriber.py               # Whisper.cpp wrapper",
+    "│   ├── speaker.py                   # Piper TTS wrapper",
+    "│   ├── wake_word.py                 # Vosk wake word",
+    "│   └── voice_loop.py                # full voice pipeline",
+    "│",
+    "├── memory/",
+    "│   ├── chroma_client.py             # ChromaDB connection",
+    "│   ├── embedder.py                  # nomic-embed-text",
+    "│   ├── ingestion.py                 # doc loading + chunking",
+    "│   ├── retriever.py                 # similarity search",
+    "│   └── mem0_client.py               # Mem0 personal memory",
+    "│",
+    "├── tasks/",
+    "│   ├── celery_app.py                # Celery + Redis setup",
+    "│   ├── ingest_task.py",
+    "│   ├── reminder_task.py",
+    "│   └── web_scrape_task.py",
+    "│",
+    "├── infra/",
+    "│   ├── docker-compose.yml",
+    "│   ├── Dockerfile",
+    "│   ├── langfuse/",
+    "│   │   └── langfuse.env",
+    "│   └── searxng/",
+    "│       └── settings.yml",
+    "│",
+    "├── tests/",
+    "│   ├── conftest.py",
+    "│   ├── test_chat_engine.py",
+    "│   ├── test_ollama_client.py",
+    "│   ├── test_rag_agent.py",
+    "│   ├── test_memory_agent.py",
+    "│   ├── test_voice_pipeline.py",
+    "│   └── test_skills.py",
+    "│",
+    "├── data/                            # never committed to git",
+    "│   ├── docs/                        # files to ingest into RAG",
+    "│   ├── chroma_db/                   # ChromaDB storage",
+    "│   ├── piper_models/                # TTS voice models",
+    "│   └── whisper_models/              # Whisper model files",
+    "│",
+    "├── logs/                            # never committed to git",
+    "│   ├── jarvis.log",
+    "│   └── errors.log",
+    "│",
+    "└── .github/",
+    "    └── workflows/",
+    "        └── ci.yml"
+  ];
+  navigator.clipboard.writeText(lines.join('\n')).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy structure', 2000);
+  });
+}
+</script>
